@@ -1,0 +1,1 @@
+Primero lee ESTADO.md. Responde y documenta en español. Conserva identidad y scope PWA, historial de la app, experiencia iPhone/Android y privacidad local. No agregues rastreo, cuentas ni datos de servicio. Haz commits focalizados y actualiza ESTADO.md. Consulta https://github.com/GoogleChrome/modern-web-guidance para cambios PWA.

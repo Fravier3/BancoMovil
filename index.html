@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#171d1b">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="description" content="Prueba pantalla, tacto, conexión y almacenamiento de tu móvil. Sin cuenta ni rastreo.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/banco.svg">
+  <link rel="apple-touch-icon" href="./icons/apple.png">
+  <title>Banco Móvil · Laboratorio web</title>
+</head>
+<body>
+<header class="bar"><div class="wrap brand"><img src="./icons/banco.svg" alt="" width="36" height="36"><div><strong>Banco Móvil</strong><span>LABORATORIO WEB</span></div><button class="alt small" id="theme" type="button" aria-pressed="false">Modo oscuro</button></div></header>
+<main class="wrap">
+<section class="hero" id="panel">
+<div><p class="kicker"><i></i> BANCO DE PRUEBAS  /  01</p><h1>El móvil, a prueba.</h1><p>Comprueba lo que tu navegador ve de la pantalla, el tacto, la conexión y el almacenamiento. En este dispositivo, sin cuenta.</p></div>
+<div class="hero-data"><span>ENTORNO ACTUAL</span><strong id="mode">—</strong><span id="hero-size">—</span><a href="#pantalla">Empezar por la pantalla <span aria-hidden="true">↘</span></a></div>
+</section>
+<nav class="jump" aria-label="Pruebas">
+<a href="#pantalla"><b>01</b> Pantalla</a><a href="#tacto"><b>02</b> Tacto</a><a href="#conexion"><b>03</b> Conexión</a><a href="#datos"><b>04</b> Datos</a><a href="#sesion"><b>05</b> Sesión</a>
+</nav>
+<div class="bench">
+<section class="card" id="pantalla">
+<p class="section-code">01 / GEOMETRÍA</p><h2>Pantalla y teclado</h2><p>Mide el espacio de la página y el que realmente queda visible.</p>
+<dl class="metrics">
+<div><dt>Ventana de diseño</dt><dd id="layout">—</dd></div><div><dt>Ventana visible</dt><dd id="visual">—</dd></div>
+<div><dt>Escala visual</dt><dd id="scale">—</dd></div><div><dt>Relación de píxeles</dt><dd id="density">—</dd></div>
+</dl>
+<div class="diagram">
+<div id="frame" aria-hidden="true"><div></div><span>ÁREA SEGURA</span></div>
+<div class="diagram-copy"><strong id="safe-title">Márgenes reales</strong><p id="safe-value">—</p><label class="switch"><input type="checkbox" id="simulate"> Ejemplo simulado</label><p class="fine">La simulación no modifica el dispositivo ni se incluye en el informe.</p></div>
+</div>
+<div id="insets" aria-hidden="true"></div>
+<label for="keyboard">Prueba de teclado</label><input id="keyboard" type="text" placeholder="Toca aquí y observa el cambio" autocomplete="off" spellcheck="false" maxlength="80">
+<p class="fine" id="key-result">No se guarda lo que escribas.</p>
+</section>
+<section class="card" id="tacto">
+<p class="section-code">02 / ENTRADA</p><h2>Mesa táctil</h2><p>Apoya varios dedos o arrástralos sobre la rejilla. Con ratón, comprueba clic y arrastre.</p>
+<div id="touch" class="touch" aria-label="Superficie de prueba de punteros"><span>TOCA AQUÍ</span></div>
+<dl class="metrics">
+<div><dt>Punteros activos</dt><dd id="pointer-count">0</dd></div><div><dt>Toques simultáneos observados</dt><dd id="pointer-peak">0</dd></div>
+<div><dt>Toques que informa el navegador</dt><dd id="pointer-reported">—</dd></div><div><dt>Último tipo</dt><dd id="pointer-type">—</dd></div>
+</dl>
+<button id="touch-clear" class="alt" type="button">Reiniciar prueba</button>
+<p class="fine">El pico observado depende de la prueba; no certifica el máximo físico.</p>
+</section>
+<section class="card" id="conexion">
+<p class="section-code">03 / RED</p><h2>Conexión y modo avión</h2><p>Prueba una petición nueva a este mismo sitio, sin recurrir a la copia offline. No es una prueba de velocidad.</p>
+<div class="actions"><button id="ping" type="button">Probar conexión</button><button id="cache-check" class="alt" type="button">Comprobar copia</button></div>
+<dl class="metrics"><div><dt>Señal del navegador</dt><dd id="online-hint">—</dd></div><div><dt>Copia de esta app</dt><dd id="cache">Por comprobar</dd></div></dl>
+<p id="ping-result" class="feedback" aria-live="polite">Todavía no se ha hecho una petición.</p>
+<p class="fine">Abre esta app con internet, comprueba la copia y vuelve a abrirla en modo avión. Después podrás repetir las pruebas locales.</p>
+</section>
+<section class="card" id="datos">
+<p class="section-code">04 / PERSISTENCIA</p><h2>Almacenamiento</h2><p>Escribe, lee y borra una marca de prueba en dos espacios del navegador. No lee el contenido de otras apps.</p>
+<button id="storage" type="button">Probar este dispositivo</button>
+<dl class="metrics"><div><dt>Almacenamiento local</dt><dd id="ls">—</dd></div><div><dt>IndexedDB</dt><dd id="idb">—</dd></div><div><dt>Uso estimado del origen</dt><dd id="usage">—</dd></div><div><dt>Cuota estimada del origen</dt><dd id="quota">—</dd></div></dl>
+<p class="fine" id="storage-note">Las estimaciones son del sitio web, no de todo el teléfono.</p>
+</section>
+<section class="card card-wide" id="sesion">
+<p class="section-code">05 / CICLO DE VIDA</p><h2>Actividad de la app</h2><p>Sal y vuelve para observar cuándo cambia la visibilidad. La bitácora conserva hasta 25 eventos de esta app en el navegador.</p>
+<div class="actions"><button class="alt" id="update" type="button">Buscar actualización</button><button class="alt" id="clear" type="button">Borrar bitácora</button></div>
+<p id="update-result" class="fine">Las versiones nuevas se descargan cuando hay conexión.</p><button id="apply" type="button" hidden>Aplicar versión lista</button>
+<ol class="events" id="events" aria-label="Eventos recientes"></ol>
+</section>
+</div>
+<section class="export"><div><p class="section-code">INFORME LOCAL</p><h2>Guarda el resultado</h2><p>Incluye las mediciones y no incluye el texto que escribiste. Tú decides si lo compartes.</p></div><div><div class="actions"><button id="export" type="button">Descargar JSON</button><button id="copy" class="alt" type="button">Copiar JSON</button></div><p id="export-result" class="fine" aria-live="polite"></p></div></section>
+<footer><strong>Banco Móvil</strong><span id="version">—</span><span>Sin rastreo · Sin cuentas</span></footer>
+</main>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
