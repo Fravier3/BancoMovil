@@ -38,7 +38,7 @@ function renderViewport(){
   const v=window.visualViewport;const margins=getInsets(), layoutW=window.innerWidth, layoutH=window.innerHeight;
   state.viewport={layoutW,layoutH,visualW:v?.width??null,visualH:v?.height??null,scale:v?.scale??null,dpr:window.devicePixelRatio,margins};
   put('layout',dimensions(layoutW,layoutH));put('visual',dimensions(v?.width,v?.height));put('scale',v?v.scale.toFixed(2)+'×':'No disponible');
-  put('density',Number(window.devicePixelRatio||1).toFixed(2)+'×');put('mode',mode());put('hero-size',dimensions(layoutW,layoutH));
+  put('density',Number(window.devicePixelRatio||1).toFixed(2)+'×');put('mode',mode());
   const simulation=by('simulate').checked;
   const shown=simulation?{top:47,right:0,bottom:34,left:0}:margins;
   put('safe-title',simulation?'Ejemplo simulado':'Márgenes reales');put('safe-value',safeLabel(shown));

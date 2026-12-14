@@ -4,7 +4,7 @@
 - Objetivo: herramientas de diagnóstico del navegador en el móvil, utilizables sin cuenta.
 - Stack: JavaScript modular, CSS, Vite, Service Worker, Node 24 y GitHub Pages.
 - Hecho: pantalla/teclado, mesa táctil, red/caché, localStorage/IndexedDB, bitácora y JSON. v1.0.0 publicada en https://fravier3.github.io/BancoMovil/ con [CI correcto](https://github.com/Fravier3/BancoMovil/actions/runs/49193248970).
-- En progreso: ningún cambio en curso.
+- En progreso: verificación de Pages para la revisión v1.0.1, que abre sin portada genérica. La prueba de pantalla y teclado queda primero; los datos del entorno se conservan en esa sección.
 - Siguiente paso: comprobar márgenes, teclado y cierre/reapertura offline desde un iPhone físico.
 - Pendientes: no se ha probado físicamente un teléfono.
 - Decisiones tomadas: tráfico de prueba solo al mismo origen; evitar llamadas a terceros; almacenar únicamente tipo y fecha de los eventos de bitácora.
