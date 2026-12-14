@@ -5,7 +5,8 @@
 - Stack: JavaScript modular, CSS, Vite, Service Worker, Node 24 y GitHub Pages.
 - Hecho: pantalla/teclado, mesa táctil, red/caché, localStorage/IndexedDB, bitácora y JSON. v1.0.0 publicada en https://fravier3.github.io/BancoMovil/ con [CI correcto](https://github.com/Fravier3/BancoMovil/actions/runs/49193248970).
 - Hecho: v1.0.1 publicada sin portada. Pantalla y teclado abre primero, con las medidas de la página.
-- En progreso: v1.0.2 evita que la copia anterior quede activa indefinidamente. Después de preparar todos los archivos, la próxima recarga usa el inicio nuevo sin interrumpir una prueba abierta.
+- Hecho: v1.0.2 publicada y verificada ([Pages](https://github.com/Fravier3/BancoMovil/actions/runs/49266907246)). La copia nueva se activa después de preparar todos sus archivos y se usa en la próxima recarga; no interrumpe la prueba abierta. Reproduje la portada antigua persistente con dos pestañas y verifiqué que se actualiza sin perder preferencias ni bitácora, también offline.
+- En progreso: ningún cambio en curso.
 - Siguiente paso: comprobar márgenes, teclado y cierre/reapertura offline desde un iPhone físico.
 - Pendientes: no se ha probado físicamente un teléfono.
 - Decisiones tomadas: tráfico de prueba solo al mismo origen; evitar llamadas a terceros; almacenar únicamente tipo y fecha de los eventos de bitácora.
