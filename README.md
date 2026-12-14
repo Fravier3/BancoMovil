@@ -11,4 +11,4 @@ Laboratorio web local para diagnosticar las apps instaladas en teléfono, tablet
 
 ## Desarrollo
 
-Node 24. `npm ci && npm test && npm run build`. Usar `npm run preview` para probar la compilación, no `npm run dev` para probar el servicio offline. Actions publica solo `dist`. Para cada lanzamiento, subir la versión de package.json y package-lock.json antes de compilar; los assets y la caché llevan versión. La actualización se activa a petición, no en medio de una prueba. Los datos del navegador son observaciones, no certificación del hardware.
+Node 24. `npm ci && npm test && npm run build`. Usar `npm run preview` para probar la compilación, no `npm run dev` para probar el servicio offline. Actions publica solo `dist`. Para cada lanzamiento, subir la versión de package.json y package-lock.json antes de compilar; los assets y la caché llevan versión. La próxima apertura usa la última copia preparada. Si ya estás haciendo una prueba, la app no recarga sola; puedes actualizar desde Sesión al terminar. Los datos del navegador son observaciones, no certificación del hardware.

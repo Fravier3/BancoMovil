@@ -6,7 +6,7 @@ const put=(id,text)=>{by(id).textContent=text;};
 const VERSION=__BANCO_VERSION__;
 const userTheme='banco-movil:theme';
 const state={viewport:null,touchPeak:0,pointerType:null,network:null,storage:null,offline:null,log:[]};
-let registration, reloading=false, applying=false;
+let registration, activeVersion=VERSION, inspectTask, reloading=false, applying=false;
 try{state.log=sanitizeLog(JSON.parse(getSaved(stateKey)||'[]'));}catch{}
 function showTheme(dark){document.documentElement.dataset.dark=String(dark);by('theme').setAttribute('aria-pressed',String(dark));}
 showTheme(getSaved(userTheme)==='dark');
@@ -133,10 +133,36 @@ by('copy').addEventListener('click',async()=>{
   try{await navigator.clipboard.writeText(report());put('export-result','Informe copiado.');}catch{put('export-result','El navegador no permitió copiar. Usa Descargar JSON.');}
 });
 function updateButton(){
-  const hasWaiting=Boolean(registration?.waiting && navigator.serviceWorker?.controller);
-  by('apply').hidden=!hasWaiting;
-  if(hasWaiting)put('update-result','Hay una versión lista. Aplícala cuando termines la prueba.');
-  return hasWaiting;
+  const ready=activeVersion!==VERSION || Boolean(registration?.waiting && navigator.serviceWorker?.controller);
+  by('apply').hidden=!ready;
+  if(ready)put('update-result','Hay una versión lista. Aplícala cuando termines la prueba.');
+  return ready;
+}
+function inspectActiveBuild(){
+  const controller=navigator.serviceWorker?.controller;
+  if(!controller || typeof MessageChannel==='undefined')return Promise.resolve();
+  if(inspectTask?.controller===controller)return inspectTask.promise;
+  const task={controller,promise:null};
+  inspectTask=task;
+  task.promise=new Promise(resolve=>{
+    const channel=new MessageChannel();
+    function finish(version){
+      clearTimeout(timer);channel.port1.close();
+      if(inspectTask===task)inspectTask=null;
+      if(navigator.serviceWorker.controller===controller && typeof version==='string'){
+        activeVersion=version;
+        updateButton();
+      }
+      resolve();
+    }
+    const timer=setTimeout(finish,1000);
+    channel.port1.onmessage=event=>finish(event.data);
+    try{controller.postMessage({type:'GET_VERSION'},[channel.port2]);}catch{finish();}
+  });
+  return task.promise;
+}
+function reloadWithNewBuild(){
+  if(!reloading){reloading=true;location.reload();}
 }
 async function checkUpdate(manual){
   if(!registration){if(manual)put('update-result','La copia aún no está activa en este navegador.');return;}
@@ -144,12 +170,16 @@ async function checkUpdate(manual){
   if(manual)by('update').disabled=true;
   try{
     await registration.update();
+    await inspectActiveBuild();
     if(!updateButton()&&manual)put('update-result',registration.installing?'Descargando la versión nueva…':'No se detectó una versión nueva.');
   }catch{if(manual)put('update-result','No se pudo comprobar en este momento.');}
   finally{if(manual)by('update').disabled=false;}
 }
 by('update').addEventListener('click',()=>checkUpdate(true));
-by('apply').addEventListener('click',()=>{if(registration?.waiting){applying=true;registration.waiting.postMessage({type:'APPLY'});}});
+by('apply').addEventListener('click',()=>{
+  if(activeVersion!==VERSION){reloadWithNewBuild();return;}
+  if(registration?.waiting){applying=true;registration.waiting.postMessage({type:'APPLY'});}
+});
 document.addEventListener('visibilitychange',()=>{
   if(document.hidden){eventLog('fondo');resetPointers();}else{eventLog('regreso');renderViewport();checkUpdate(false);}
 });
@@ -158,10 +188,11 @@ window.addEventListener('appinstalled',()=>{eventLog('instalada');renderViewport
 if(import.meta.env.PROD && 'serviceWorker' in navigator){
   navigator.serviceWorker.addEventListener('controllerchange',()=>{
     eventLog('control');verifyCache();
-    if(applying&&!reloading){reloading=true;location.reload();}
+    if(applying){reloadWithNewBuild();return;}
+    void inspectActiveBuild();
   });
   navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).then(reg=>{
-    registration=reg;verifyCache();updateButton();
+    registration=reg;verifyCache();updateButton();void inspectActiveBuild();
     function monitor(w){w?.addEventListener('statechange',()=>{if(w.state==='installed')updateButton();});}
     monitor(reg.installing);reg.addEventListener('updatefound',()=>monitor(reg.installing));
   }).catch(()=>put('update-result','No se pudo preparar la copia offline.'));
